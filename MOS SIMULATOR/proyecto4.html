@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Supérate! MOS — Proyecto 4: Macros</title>
+  <link rel="stylesheet" href="css/mos.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span class="logo">¡<span>Supérate!</span> MOS Excel</span>
+  <div class="topbar-right">
+    <div class="proj-steps">
+      <a href="proyecto1.html" class="step step-done">✓ P1</a>
+      <span class="step-sep">›</span>
+      <a href="proyecto2.html" class="step step-done">✓ P2</a>
+      <span class="step-sep">›</span>
+      <a href="proyecto3.html" class="step step-done">✓ P3</a>
+      <span class="step-sep">›</span>
+      <span class="step step-current">P4: Macros</span>
+    </div>
+    <div class="timer">
+      <div class="timer-dot" id="tdot"></div>
+      <span id="timerDisplay">00:00:00</span>
+    </div>
+  </div>
+</div>
+
+<div class="task-nav" id="taskNav"></div>
+
+<div class="main" id="mainContent">
+  <div class="task-panel">
+    <div class="task-header">
+      <span class="task-label">📋 Proyecto 4 — Macros</span>
+      <span class="task-counter" id="taskCounter">Tarea 1 de 4</span>
+    </div>
+    <div class="archivo-card">
+      <div class="archivo-info">
+        <div class="archivo-icon">📊</div>
+        <div>
+          <div class="archivo-nombre" id="archivoNombre">Macros.xlsm</div>
+          <div class="archivo-sub">Haz clic para abrir el archivo en Excel</div>
+        </div>
+      </div>
+      <button class="btn-abrir" onclick="abrirArchivo()">📂 Abrir archivo</button>
+    </div>
+    <div class="instruccion-box">
+      <div class="inst-paso">Tarea a realizar en Excel:</div>
+      <div class="inst-texto" id="taskDesc">Cargando...</div>
+    </div>
+    <div class="check-done" id="chkDone" onclick="toggleDone()">
+      <div class="check-box" id="chkBox"></div>
+      <span id="chkLabel">Marcar tarea como completada</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost"   id="btnPrev"   onclick="prevTask()">← Anterior</button>
+      <button class="btn btn-primary" id="btnNext"   onclick="nextTask()">Siguiente →</button>
+      <!--
+        btnFinish: solo existe en proyecto4.html (isLast: true).
+        En proyectos 1-3 este botón no está; en su lugar está btnNextProj.
+        goConfirm() está definida en mos-base.js.
+      -->
+      <button class="btn btn-finish"  id="btnFinish" onclick="goConfirm()" style="display:none">
+        🏁 Finalizar examen
+      </button>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div>
+      <div class="sec-hdr">Progreso — Proyecto 4</div>
+      <div class="prog-card">
+        <div class="prog-top">
+          <span class="prog-title">Tareas marcadas</span>
+          <span class="prog-pct" id="pct">0%</span>
+        </div>
+        <div class="prog-bar-wrap">
+          <div class="prog-bar-fill" id="pBar" style="width:0%"></div>
+        </div>
+        <div class="prog-stats">
+          <div class="stat"><div class="stat-num c-green" id="sDone">0</div><div class="stat-lbl">Hechas</div></div>
+          <div class="stat"><div class="stat-num c-blue"  id="sTotal">4</div><div class="stat-lbl">Total</div></div>
+          <div class="stat"><div class="stat-num c-warn"  id="sPend">4</div><div class="stat-lbl">Pendientes</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-hdr">Lista de tareas</div>
+      <div class="task-list" id="taskList"></div>
+    </div>
+    <div>
+      <button class="btn btn-ghost" style="width:100%" onclick="window.location.href='proyecto3.html'">
+        ◀ Volver a Proyecto 3
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA DE CONFIRMACIÓN — activa en este proyecto (isLast: true) -->
+<div class="overlay-screen" id="confirmScreen">
+  <div class="confirm-card">
+    <div class="confirm-icon">⚠️</div>
+    <div class="confirm-title">¿Seguro que deseas finalizar?</div>
+    <div class="confirm-msg">
+      No podrás modificar tus respuestas después de confirmar.<br>
+      Asegúrate de haber marcado todas las tareas completadas.
+    </div>
+    <div class="confirm-summary">
+      <div class="confirm-summary-title">Resumen de todos los proyectos</div>
+      <!-- Filas generadas dinámicamente por goConfirm() en mos-base.js -->
+      <div id="confirmSummaryRows"></div>
+    </div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost"   onclick="cancelConfirm()">✕ Cancelar</button>
+      <button class="btn btn-confirm" onclick="confirmFinal()">✔ Confirmar envío</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA DE REVISIÓN — activa en este proyecto (isLast: true) -->
+<div class="overlay-screen" id="reviewScreen">
+
+  <!-- Header con totales globales -->
+  <div class="review-header">
+    <div class="review-badge">👨‍🏫 Vista del Maestro</div>
+    <div class="review-title">Revisión del examen</div>
+    <div class="review-sub" id="rvSub">Simulación finalizada.</div>
+  </div>
+
+  <!-- Tarjeta de estadísticas globales -->
+  <div class="review-card" style="max-width:680px">
+    <div class="review-card-title">📊 Resumen global — Todos los proyectos</div>
+    <div class="review-stat-row">
+      <div class="review-stat"><div class="review-stat-num c-green" id="rvDone">0</div><div class="review-stat-lbl">Marcadas</div></div>
+      <div class="review-stat"><div class="review-stat-num c-warn"  id="rvPend">0</div><div class="review-stat-lbl">Sin marcar</div></div>
+      <div class="review-stat"><div class="review-stat-num c-blue"  id="rvTime">—</div><div class="review-stat-lbl">Tiempo total</div></div>
+    </div>
+  </div>
+
+  <!-- Un bloque por proyecto, renderizado por confirmFinal() en mos-base.js -->
+  <div id="rvList" style="display:flex;flex-direction:column;gap:14px;width:100%;max-width:680px;"></div>
+
+  <div class="review-note">
+    ⚠️ Las marcas son <strong>declaradas por el alumno</strong>. El maestro debe revisar
+    cada archivo Excel en la carpeta del alumno para verificar el trabajo real.
+  </div>
+</div>
+
+<!-- ⚠️ CONFIG debe declararse ANTES de cargar mos-base.js -->
+<script>
+const CONFIG = {
+  key:      'proj4_done',
+  archivo:  'archivos/Macros.xlsm',
+  nombre:   'Proyecto 4 — Macros',
+  isLast:   true,  // ← único proyecto con botón Finalizar
+  nextPage: null,  // ← no hay proyecto siguiente
+  tareas: [
+    {
+      t: 'Modificar macro FormatoTabla → TableStyleLight14',
+      h: 'Hoja: RH',
+      d: `Modifique la macro <strong>FormatoTabla</strong> para que aplique el estilo:
+          <code>TableStyleLight14</code>.`
+    },
+    {
+      t: 'Macro printer: PrintTitleRows filas 1:3 sin cuadrícula',
+      h: 'Hoja: RH2',
+      d: `Actualice las propiedades <code>PrintTitleRows</code> y <code>PrintGridlines</code> de la macro
+          <strong>printer</strong> para que imprima automáticamente las <strong>filas 1:3</strong>
+          como filas de título <strong>sin imprimir la cuadrícula</strong>.
+          <span class="ejemplo">💡 Las macros están deshabilitadas, pero puede usar el editor de <strong>Visual Basic</strong>.</span>`
+    },
+    {
+      t: 'Deshabilitar todas las macros sin notificación',
+      h: 'Configuración de Excel',
+      d: `Configure Excel para que se <strong>desactiven todas las macros</strong> del libro
+          <strong>sin mostrar ninguna notificación</strong>.
+          <span class="ejemplo">💡 Archivo → Opciones → Centro de confianza → Configuración del Centro de confianza → Configuración de macros</span>`
+    },
+    {
+      t: 'Agregar idioma francés (Francia) sin predeterminar',
+      h: 'Configuración de Excel',
+      d: `Configure Excel para poder editar contenido usando el idioma <strong>Francés (Francia)</strong>.
+          <strong>No</strong> lo conviertas en predeterminado ni reinicies Office si te lo solicita, solo ciérralo.
+          <span class="ejemplo">💡 Archivo → Opciones → Idioma → Idiomas de edición de Office</span>`
+    }
+  ]
+};
+</script>
+<script src="js/mos-base.js"></script>
+
+</body>
+</html>

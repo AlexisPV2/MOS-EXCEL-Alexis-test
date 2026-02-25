@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Supérate! MOS — Proyecto 3: Reportes Generales</title>
+  <link rel="stylesheet" href="css/mos.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span class="logo">¡<span>Supérate!</span> MOS Excel</span>
+  <div class="topbar-right">
+    <div class="proj-steps">
+      <a href="proyecto1.html" class="step step-done">✓ P1</a>
+      <span class="step-sep">›</span>
+      <a href="proyecto2.html" class="step step-done">✓ P2</a>
+      <span class="step-sep">›</span>
+      <span class="step step-current">P3: Reportes Generales</span>
+      <span class="step-sep">›</span>
+      <span class="step step-locked">P4</span>
+    </div>
+    <div class="timer">
+      <div class="timer-dot" id="tdot"></div>
+      <span id="timerDisplay">00:00:00</span>
+    </div>
+  </div>
+</div>
+
+<div class="task-nav" id="taskNav"></div>
+
+<div class="main" id="mainContent">
+  <div class="task-panel">
+    <div class="task-header">
+      <span class="task-label">📋 Proyecto 3 — Reportes Generales</span>
+      <span class="task-counter" id="taskCounter">Tarea 1 de 9</span>
+    </div>
+    <div class="archivo-card">
+      <div class="archivo-info">
+        <div class="archivo-icon">📊</div>
+        <div>
+          <div class="archivo-nombre" id="archivoNombre">Reportes_generales.xlsx</div>
+          <div class="archivo-sub">Haz clic para abrir el archivo en Excel</div>
+        </div>
+      </div>
+      <button class="btn-abrir" onclick="abrirArchivo()">📂 Abrir archivo</button>
+    </div>
+    <div class="instruccion-box">
+      <div class="inst-paso">Tarea a realizar en Excel:</div>
+      <div class="inst-texto" id="taskDesc">Cargando...</div>
+    </div>
+    <div class="check-done" id="chkDone" onclick="toggleDone()">
+      <div class="check-box" id="chkBox"></div>
+      <span id="chkLabel">Marcar tarea como completada</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost"   id="btnPrev"     onclick="prevTask()">← Anterior</button>
+      <button class="btn btn-primary" id="btnNext"     onclick="nextTask()">Siguiente →</button>
+      <button class="btn btn-next"    id="btnNextProj" onclick="goNextProject()" style="display:none">
+        Siguiente proyecto ▶
+      </button>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div>
+      <div class="sec-hdr">Progreso — Proyecto 3</div>
+      <div class="prog-card">
+        <div class="prog-top">
+          <span class="prog-title">Tareas marcadas</span>
+          <span class="prog-pct" id="pct">0%</span>
+        </div>
+        <div class="prog-bar-wrap">
+          <div class="prog-bar-fill" id="pBar" style="width:0%"></div>
+        </div>
+        <div class="prog-stats">
+          <div class="stat"><div class="stat-num c-green" id="sDone">0</div><div class="stat-lbl">Hechas</div></div>
+          <div class="stat"><div class="stat-num c-blue"  id="sTotal">9</div><div class="stat-lbl">Total</div></div>
+          <div class="stat"><div class="stat-num c-warn"  id="sPend">9</div><div class="stat-lbl">Pendientes</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-hdr">Lista de tareas</div>
+      <div class="task-list" id="taskList"></div>
+    </div>
+    <div>
+      <button class="btn btn-ghost" style="width:100%" onclick="window.location.href='proyecto2.html'">
+        ◀ Volver a Proyecto 2
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA DE CONFIRMACIÓN (activa solo en proyecto4) -->
+<div class="overlay-screen" id="confirmScreen">
+  <div class="confirm-card">
+    <div class="confirm-icon">⚠️</div>
+    <div class="confirm-title">¿Seguro que deseas finalizar?</div>
+    <div class="confirm-msg">
+      No podrás modificar tus respuestas después de confirmar.<br>
+      Asegúrate de haber marcado todas las tareas completadas.
+    </div>
+    <div class="confirm-summary">
+      <div class="confirm-summary-title">Resumen de tareas marcadas</div>
+      <div class="confirm-proj-row">
+        <div>📁 Proyecto 3 — Reportes Generales</div>
+        <div class="confirm-count" id="confCount">0 / 9</div>
+      </div>
+    </div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost"   onclick="cancelConfirm()">✕ Cancelar</button>
+      <button class="btn btn-confirm" onclick="confirmFinal()">✔ Confirmar envío</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA DE REVISIÓN (Vista del Maestro, activa solo en proyecto4) -->
+<div class="overlay-screen" id="reviewScreen">
+  <div class="review-header">
+    <div class="review-badge">👨‍🏫 Vista del Maestro</div>
+    <div class="review-title">Revisión del examen</div>
+    <div class="review-sub" id="rvSub">Simulación finalizada.</div>
+  </div>
+  <div class="review-card">
+    <div class="review-card-title">📊 Proyecto 3 — Reportes Generales · Resumen</div>
+    <div class="review-stat-row">
+      <div class="review-stat"><div class="review-stat-num c-green" id="rvDone">0</div><div class="review-stat-lbl">Marcadas</div></div>
+      <div class="review-stat"><div class="review-stat-num c-warn"  id="rvPend">0</div><div class="review-stat-lbl">Sin marcar</div></div>
+      <div class="review-stat"><div class="review-stat-num c-blue"  id="rvTime">—</div><div class="review-stat-lbl">Tiempo total</div></div>
+    </div>
+    <div id="rvList" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
+  </div>
+  <div class="review-note">
+    ⚠️ Las marcas son <strong>declaradas por el alumno</strong>. El maestro debe abrir
+    <strong>Reportes_generales.xlsx</strong> en la carpeta del alumno para verificar el trabajo real en Excel.
+  </div>
+</div>
+
+<!-- ⚠️ CONFIG debe declararse ANTES de cargar mos-base.js -->
+<script>
+const CONFIG = {
+  key:      'proj3_done',
+  archivo:  'archivos/Reportes_generales.xlsx',
+  nombre:   'Proyecto 3 — Reportes Generales',
+  isLast:   false,
+  nextPage: 'proyecto4.html',
+  tareas: [
+    {
+      t: 'Función nombre de instructor (C11)',
+      h: 'Hoja: Buscar Catálogo',
+      d: `Inserte una función en la celda <strong>C11</strong> que muestre el
+          <strong>nombre del instructor</strong> del curso indicado en la celda <strong>C10</strong>.`
+    },
+    {
+      t: 'Función nota según tabla de calificaciones (D7)',
+      h: 'Hoja: Calificaciones',
+      d: `Inserte una función en la celda <strong>D7</strong> que muestre la <strong>Nota</strong>
+          correspondiente para cada alumno según la Tabla de Calificaciones.
+          Las calificaciones se generan aleatoriamente. Copie la fórmula a las demás filas.`
+    },
+    {
+      t: 'Función ID, Apellido, Puesto y Fecha (C12:C15)',
+      h: 'Hoja: Vendedores',
+      d: `Inserte una función en las celdas <strong>C12 a C15</strong> para determinar el
+          <strong>ID, Apellido, Puesto</strong> y <strong>Fecha de Nacimiento</strong>
+          del nombre en la celda <strong>C11</strong>.`
+    },
+    {
+      t: 'Campo calculado IVA 16% en tabla dinámica',
+      h: 'Hoja: Ventas',
+      d: `Agregue un <strong>Campo calculado</strong> a la Tabla dinámica llamado
+          <strong>"IVA 16%"</strong> que calcule el IVA del 16% a las ventas de Enero.`
+    },
+    {
+      t: 'Filtrar tabla por ubicación de celda E14',
+      h: 'Hoja: Ventas',
+      d: `Filtre los datos de la tabla de <strong>Ubicaciones</strong> para mostrar un listado
+          de la ubicación indicada en la celda <strong>E14</strong>.`
+    },
+    {
+      t: 'Crear 3 escenarios: Actual, Pesimista, Optimista',
+      h: 'Hoja: Escenario',
+      d: `Cree tres escenarios:
+          <span class="ejemplo">
+            📌 <strong>Actual</strong> → Datos actuales<br>
+            📌 <strong>Pesimista</strong> → Reducción del 10%<br>
+            📌 <strong>Optimista</strong> → Aumento del 10%
+          </span>
+          Muestre el escenario <strong>Optimista</strong>.
+          Agregue una <strong>ventana de inspección</strong> a la celda <strong>B8</strong>.`
+    },
+    {
+      t: 'Comprobar y corregir Accesibilidad',
+      h: 'Todo el libro',
+      d: `Compruebe la <strong>Accesibilidad</strong> del libro y corrija el elemento sugerido.
+          <span class="ejemplo">💡 Archivo → Información → Comprobar accesibilidad</span>`
+    },
+    {
+      t: 'Eliminar propiedades e información personal',
+      h: 'Todo el libro',
+      d: `Inspeccione el documento y elimine las <strong>Propiedades del documento</strong>
+          e información personal.
+          <span class="ejemplo">💡 Archivo → Información → Comprobar si hay problemas → Inspeccionar documento</span>`
+    },
+    {
+      t: 'Consolidar ganancias Semana1, Semana2, Semana3',
+      h: 'Hoja: Consolidar',
+      d: `Consolide las ganancias de las hojas <strong>Semana1, Semana2 y Semana3</strong>
+          en la hoja <strong>Consolidar</strong> en la celda <strong>A1</strong>.
+          Use rótulos para <strong>Fila superior</strong> y <strong>Columna izquierda</strong>.
+          Configure para que los datos se actualicen automáticamente si cambian los datos de origen.`
+    }
+  ]
+};
+</script>
+<script src="js/mos-base.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Supérate! MOS Excel — Inicio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul:   #1a5fa8;
+    --azul2:  #2478cc;
+    --verde:  #5ab236;
+    --verde2: #6fcf45;
+    --gris:   #f4f6f9;
+    --borde:  #d0dce8;
+    --texto:  #1c2b3a;
+    --muted:  #6b7f93;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--azul);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Fondo decorativo */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 10% 20%, rgba(90,178,54,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(36,120,204,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 10%, rgba(255,255,255,0.05) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  /* Círculos decorativos */
+  .deco {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+  .deco-1 { width: 500px; height: 500px; background: white; top: -200px; left: -150px; }
+  .deco-2 { width: 300px; height: 300px; background: var(--verde2); bottom: -100px; right: -80px; }
+  .deco-3 { width: 180px; height: 180px; background: white; bottom: 80px; left: 60px; opacity: 0.04; }
+
+  /* CARD PRINCIPAL */
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 44px 40px 36px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+    position: relative;
+    z-index: 10;
+    animation: cardIn 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* LOGO AREA */
+  .logo-area {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--azul);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .logo-badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--verde2);
+    animation: pulse 1.6s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .logo-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--azul);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .logo-title span { color: var(--verde); }
+
+  .logo-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    color: var(--borde);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--borde);
+  }
+
+  /* ROLE CARDS */
+  .roles { display: flex; flex-direction: column; gap: 12px; }
+
+  .role-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--borde);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--gris);
+    text-align: left;
+    width: 100%;
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .role-card::after {
+    content: '→';
+    position: absolute;
+    right: 18px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .role-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+  .role-card:hover::after { right: 14px; color: inherit; }
+
+  .role-card.estudiante:hover { border-color: var(--azul2); background: #f0f7ff; }
+  .role-card.maestro:hover    { border-color: var(--verde);  background: #f0faf0; }
+
+  .role-card.maestro { opacity: 0.6; cursor: not-allowed; }
+  .role-card.maestro:hover { transform: none; box-shadow: none; border-color: var(--borde); background: var(--gris); }
+  .role-card.maestro::after { content: '🔒'; font-size: 14px; }
+
+  .role-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .role-info { flex: 1; min-width: 0; padding-right: 20px; }
+  .role-name { font-size: 15px; font-weight: 800; color: var(--texto); margin-bottom: 2px; }
+  .role-desc { font-size: 12px; color: var(--muted); font-weight: 600; line-height: 1.4; }
+
+  /* FOOTER */
+  .card-footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  /* ═══════════════════════════════════
+     MODAL — Confirmación inicio alumno
+  ═══════════════════════════════════ */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 30, 50, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.show { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 18px;
+    padding: 36px 32px 28px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+    animation: modalIn 0.35s cubic-bezier(0.22,1,0.36,1) both;
+    position: relative;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.93) translateY(16px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-icon { font-size: 44px; text-align: center; margin-bottom: 14px; }
+
+  .modal-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--azul);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .modal-desc {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.65;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* INFO CHIPS */
+  .info-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: var(--gris);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto);
+  }
+
+  .chip-icon {
+    font-size: 16px;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .chip-text { color: var(--muted); font-weight: 600; }
+  .chip-text strong { color: var(--texto); }
+
+  /* MODAL BUTTONS */
+  .modal-btns { display: flex; gap: 10px; }
+
+  .btn {
+    flex: 1;
+    padding: 11px 18px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-cancel {
+    background: var(--gris);
+    color: var(--muted);
+    border: 1.5px solid var(--borde);
+  }
+  .btn-cancel:hover { border-color: var(--azul); color: var(--azul); }
+
+  .btn-start {
+    background: var(--azul);
+    color: white;
+  }
+  .btn-start:hover { background: #154d8a; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(26,95,168,0.35); }
+
+  /* Comming soon tooltip */
+  .coming-soon {
+    position: absolute;
+    top: -1px; right: -1px;
+    background: var(--muted);
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 0 10px 0 8px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Decoración -->
+<div class="deco deco-1"></div>
+<div class="deco deco-2"></div>
+<div class="deco deco-3"></div>
+
+<!-- CARD PRINCIPAL -->
+<div class="card">
+
+  <div class="logo-area">
+    <div class="logo-badge">
+      <div class="logo-badge-dot"></div>
+      Certificación MOS · Excel Expert
+    </div>
+    <div class="logo-title">¡<span>Supérate!</span><br>Soyapango</div>
+    <div class="logo-sub">Simulador de examen — Selecciona tu perfil</div>
+  </div>
+
+  <div class="divider">Ingresar como</div>
+
+  <div class="roles">
+
+    <!-- ESTUDIANTE -->
+    <button class="role-card estudiante" onclick="openModal()">
+      <div class="role-icon">🎓</div>
+      <div class="role-info">
+        <div class="role-name">Estudiante</div>
+        <div class="role-desc">Accede al simulador, practica los proyectos y marca tus tareas completadas.</div>
+      </div>
+    </button>
+
+    <!-- MAESTRO -->
+    <button class="role-card maestro" disabled>
+      <div class="coming-soon">Próximamente</div>
+      <div class="role-icon">👨‍🏫</div>
+      <div class="role-info">
+        <div class="role-name">Maestro</div>
+        <div class="role-desc">Revisa el progreso de los alumnos y valida los archivos entregados.</div>
+      </div>
+    </button>
+
+  </div>
+
+  <div class="card-footer">
+    Al ingresar como estudiante aceptas que el simulador<br>registrará tu progreso de forma local en este dispositivo.
+  </div>
+
+</div>
+
+<!-- MODAL CONFIRMACIÓN ESTUDIANTE -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-icon">📋</div>
+    <div class="modal-title">¿Listo para iniciar?</div>
+    <div class="modal-desc">
+      Estás a punto de comenzar el simulador de certificación <strong>MOS Excel Expert</strong>. Lee las instrucciones antes de empezar.
+    </div>
+
+    <div class="info-chips">
+      <div class="chip">
+        <div class="chip-icon">⏱️</div>
+        <div class="chip-text">El <strong>cronómetro</strong> comenzará en cuanto entres al simulador.</div>
+      </div>
+      <div class="chip">
+        <div class="chip-icon">📁</div>
+        <div class="chip-text">Tendrás acceso a <strong>4 proyectos</strong> con tareas reales de Excel.</div>
+      </div>
+      <div class="chip">
+        <div class="chip-icon">☑️</div>
+        <div class="chip-text">Marca cada tarea como completada conforme la vayas terminando.</div>
+      </div>
+      <div class="chip">
+        <div class="chip-icon">💾</div>
+        <div class="chip-text">Guarda tu archivo Excel en la <strong>carpeta indicada por tu maestro</strong>.</div>
+      </div>
+      <div class="chip">
+        <div class="chip-icon">🏁</div>
+        <div class="chip-text">Al finalizar, confirma el envío. <strong>No podrás modificar</strong> tus respuestas.</div>
+      </div>
+    </div>
+
+    <div class="modal-btns">
+      <button class="btn btn-cancel" onclick="closeModal()">← Volver</button>
+      <button class="btn btn-start"  onclick="iniciarSimulador()">Iniciar simulación →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal()  { document.getElementById("modalBackdrop").classList.add("show"); }
+  function closeModal() { document.getElementById("modalBackdrop").classList.remove("show"); }
+  function iniciarSimulador() { window.location.href = "proyecto1.html"; }
+
+  // Cerrar modal al hacer clic fuera
+  document.getElementById("modalBackdrop").addEventListener("click", function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>

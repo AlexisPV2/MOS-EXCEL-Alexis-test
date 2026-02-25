@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Supérate! MOS — Proyecto 1: Videojuegos</title>
+
+  <!--
+    ═══════════════════════════════════════════════════════════
+    Estilos globales compartidos con todos los proyectos.
+    No edites mos.css para cambios exclusivos de este proyecto;
+    usa un <style> adicional DEBAJO de este <link> en su lugar.
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="css/mos.css">
+</head>
+<body>
+
+<!-- ── TOP BAR ─────────────────────────────────────────────── -->
+<div class="topbar">
+  <span class="logo">¡<span>Supérate!</span> MOS Excel</span>
+  <div class="topbar-right">
+
+    <!--
+      Indicador de pasos: muestra en qué proyecto va el alumno.
+      Al agregar proyecto5, añade aquí el paso correspondiente.
+      Los pasos anteriores al actual se muestran como .step-done (verde)
+      y son enlaces navegables. Los posteriores son .step-locked.
+    -->
+    <div class="proj-steps">
+      <span class="step step-current">P1: Videojuegos</span>
+      <span class="step-sep">›</span>
+      <span class="step step-locked">P2</span>
+      <span class="step-sep">›</span>
+      <span class="step step-locked">P3</span>
+      <span class="step-sep">›</span>
+      <span class="step step-locked">P4</span>
+    </div>
+
+    <!-- Timer global — controlado por mos-base.js -->
+    <div class="timer">
+      <div class="timer-dot" id="tdot"></div>
+      <span id="timerDisplay">00:00:00</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── PILLS DE NAVEGACIÓN DE TAREAS (renderizadas por mos-base.js) ── -->
+<div class="task-nav" id="taskNav"></div>
+
+<!-- ── LAYOUT PRINCIPAL ─────────────────────────────────────── -->
+<div class="main" id="mainContent">
+
+  <!-- Panel izquierdo: instrucción activa -->
+  <div class="task-panel">
+
+    <div class="task-header">
+      <span class="task-label">📋 Proyecto 1 — Videojuegos</span>
+      <span class="task-counter" id="taskCounter">Tarea 1 de 14</span>
+    </div>
+
+    <!-- Tarjeta del archivo Excel -->
+    <div class="archivo-card">
+      <div class="archivo-info">
+        <div class="archivo-icon">📊</div>
+        <div>
+          <!-- El nombre se actualiza dinámicamente en mos-base.js (window.onload) -->
+          <div class="archivo-nombre" id="archivoNombre">Videojuegos.xlsx</div>
+          <div class="archivo-sub">Haz clic para abrir el archivo en Excel</div>
+        </div>
+      </div>
+      <!-- abrirArchivo() está definida en mos-base.js -->
+      <button class="btn-abrir" onclick="abrirArchivo()">📂 Abrir archivo</button>
+    </div>
+
+    <!-- Instrucción de la tarea activa (contenido renderizado por mos-base.js) -->
+    <div class="instruccion-box">
+      <div class="inst-paso">Tarea a realizar en Excel:</div>
+      <div class="inst-texto" id="taskDesc">Cargando...</div>
+    </div>
+
+    <!-- Checkbox de completado -->
+    <div class="check-done" id="chkDone" onclick="toggleDone()">
+      <div class="check-box" id="chkBox"></div>
+      <span id="chkLabel">Marcar tarea como completada</span>
+    </div>
+
+    <!-- Botones de navegación -->
+    <div class="actions">
+      <button class="btn btn-ghost"   id="btnPrev"     onclick="prevTask()">← Anterior</button>
+      <button class="btn btn-primary" id="btnNext"     onclick="nextTask()">Siguiente →</button>
+      <!--
+        btnNextProj: visible solo en la última tarea.
+        En isLast:true (proyecto4), este botón no existe;
+        en su lugar aparece btnFinish (declarado en proyecto4.html).
+      -->
+      <button class="btn btn-next"    id="btnNextProj" onclick="goNextProject()" style="display:none">
+        Siguiente proyecto ▶
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Panel derecho: progreso y lista completa de tareas -->
+  <div class="right-panel">
+
+    <div>
+      <div class="sec-hdr">Progreso — Proyecto 1</div>
+      <div class="prog-card">
+        <div class="prog-top">
+          <span class="prog-title">Tareas marcadas</span>
+          <span class="prog-pct" id="pct">0%</span>
+        </div>
+        <div class="prog-bar-wrap">
+          <div class="prog-bar-fill" id="pBar" style="width:0%"></div>
+        </div>
+        <div class="prog-stats">
+          <div class="stat"><div class="stat-num c-green" id="sDone">0</div><div class="stat-lbl">Hechas</div></div>
+          <div class="stat"><div class="stat-num c-blue"  id="sTotal">14</div><div class="stat-lbl">Total</div></div>
+          <div class="stat"><div class="stat-num c-warn"  id="sPend">14</div><div class="stat-lbl">Pendientes</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-hdr">Lista de tareas</div>
+      <!-- Renderizada dinámicamente por mos-base.js -->
+      <div class="task-list" id="taskList"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── PANTALLA DE CONFIRMACIÓN ──────────────────────────────
+     Está presente en todos los proyectos pero solo se activa
+     desde proyecto4.html (único con el botón btnFinish).
+     goConfirm() y cancelConfirm() están en mos-base.js.
+─────────────────────────────────────────────────────────── -->
+<div class="overlay-screen" id="confirmScreen">
+  <div class="confirm-card">
+    <div class="confirm-icon">⚠️</div>
+    <div class="confirm-title">¿Seguro que deseas finalizar?</div>
+    <div class="confirm-msg">
+      No podrás modificar tus respuestas después de confirmar.<br>
+      Asegúrate de haber marcado todas las tareas completadas.
+    </div>
+    <div class="confirm-summary">
+      <div class="confirm-summary-title">Resumen de tareas marcadas</div>
+      <div class="confirm-proj-row">
+        <div>📁 Proyecto 1 — Videojuegos</div>
+        <div class="confirm-count" id="confCount">0 / 14</div>
+      </div>
+    </div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost"   onclick="cancelConfirm()">✕ Cancelar</button>
+      <button class="btn btn-confirm" onclick="confirmFinal()">✔ Confirmar envío</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANTALLA DE REVISIÓN (Vista del Maestro) ──────────────
+     Solo se activa al llamar confirmFinal() desde proyecto4.
+     El contenido dinámico (rvList, rvSub, etc.) lo llena mos-base.js.
+─────────────────────────────────────────────────────────── -->
+<div class="overlay-screen" id="reviewScreen">
+  <div class="review-header">
+    <div class="review-badge">👨‍🏫 Vista del Maestro</div>
+    <div class="review-title">Revisión del examen</div>
+    <div class="review-sub" id="rvSub">Simulación finalizada.</div>
+  </div>
+  <div class="review-card">
+    <div class="review-card-title">📊 Proyecto 1 — Videojuegos · Resumen</div>
+    <div class="review-stat-row">
+      <div class="review-stat"><div class="review-stat-num c-green" id="rvDone">0</div><div class="review-stat-lbl">Marcadas</div></div>
+      <div class="review-stat"><div class="review-stat-num c-warn"  id="rvPend">0</div><div class="review-stat-lbl">Sin marcar</div></div>
+      <div class="review-stat"><div class="review-stat-num c-blue"  id="rvTime">—</div><div class="review-stat-lbl">Tiempo total</div></div>
+    </div>
+    <div id="rvList" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
+  </div>
+  <div class="review-note">
+    ⚠️ Las marcas son <strong>declaradas por el alumno</strong>. El maestro debe abrir
+    <strong>Videojuegos.xlsx</strong> en la carpeta del alumno para verificar el trabajo real en Excel.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+  CONFIG — Datos exclusivos de este proyecto.
+  Es lo ÚNICO que cambia entre proyecto1.html, proyecto2.html, etc.
+
+  ¿Cómo modificar las tareas?
+    Edita el array CONFIG.tareas aquí mismo.
+
+  ¿Cómo agregar un proyecto nuevo?
+    Copia este archivo, cambia CONFIG con los nuevos datos,
+    actualiza isLast y nextPage en los proyectos afectados,
+    y añade 'proj5_done' al array de limpieza en mos-base.js.
+
+  ⚠️ CONFIG debe declararse ANTES de <script src="js/mos-base.js">
+═══════════════════════════════════════════════════════════ -->
+<script>
+const CONFIG = {
+  key:      'proj1_done',
+  archivo:  'archivos/Videojuegos.xlsx',
+  nombre:   'Proyecto 1 — Videojuegos',
+  isLast:   false,           // ← true solo en el último proyecto
+  nextPage: 'proyecto2.html',// ← null si isLast === true
+  tareas: [
+    {
+      t: 'Eliminar duplicados por Género',
+      h: 'Hoja: Videojuegos',
+      d: `En la hoja <strong>Videojuegos</strong>, conserve solo la <strong>última entrada</strong>
+          de cada videojuego y elimine las filas duplicadas en función de la columna <strong>Genero</strong>.`
+    },
+    {
+      t: 'Formato personalizado ID Empleado',
+      h: 'Hoja: Profesiones',
+      d: `En la hoja <strong>Profesiones</strong>, en la columna <strong>ID Empleado</strong> aplique
+          un formato de número personalizado con el símbolo <code>#</code> seguido de cinco dígitos
+          rellenados con ceros a la izquierda.
+          <span class="ejemplo">💡 Ejemplo: "123" → <strong>#00123</strong></span>`
+    },
+    {
+      t: 'Proteger estructura del libro',
+      h: 'Todo el libro',
+      d: `Proteja la estructura del libro con la contraseña <code>123456</code> para que los usuarios
+          <strong>no puedan agregar, eliminar, mover ni ocultar hojas</strong>.`
+    },
+    {
+      t: 'Buscar objetivo en celda E6',
+      h: 'Hoja: Ganancias',
+      d: `Use <strong>Buscar objetivo</strong> para determinar el cambio en la celda <strong>E6</strong>
+          que daría como resultado una Cantidad vendida de <strong>$96</strong> en la celda <strong>G6</strong>.`
+    },
+    {
+      t: 'Fórmula cantidad vendida mayor (J13)',
+      h: 'Hoja: Ganancias',
+      d: `Escriba una fórmula en la celda <strong>J13</strong> que devuelva la Cantidad vendida
+          <strong>"mayor"</strong> en función de la Plataforma y el Género en las celdas <strong>J10</strong> y <strong>J11</strong>.`
+    },
+    {
+      t: 'Agrupar tabla dinámica cada 5 días',
+      h: 'Hoja: Análisis Videojuegos',
+      d: `Modifique la tabla dinámica para agrupar intervalos de <strong>5 días</strong>.
+          Acepte las fechas de inicio y finalización predeterminadas.`
+    },
+    {
+      t: 'Línea en blanco por Género',
+      h: 'Hoja: Resumen',
+      d: `Configure la Tabla Dinámica para mostrar una <strong>línea en blanco</strong>
+          debajo del último Género en cada sección de Plataforma.`
+    },
+    {
+      t: 'Autoguardado cada 8 minutos',
+      h: 'Configuración de Excel',
+      d: `Configure Excel para guardar automáticamente una versión recuperada cada <strong>8 minutos</strong>.
+          <span class="ejemplo">💡 Archivo → Opciones → Guardar → "Guardar información de Autorrecuperación cada X minutos"</span>`
+    },
+    {
+      t: 'Serie de relleno geométrica 12% (C8:G8)',
+      h: 'Hoja: Aventuras',
+      d: `En las celdas <strong>C8:G8</strong>, use la <strong>serie de relleno</strong> para proyectar
+          una tendencia geométrica del <strong>12%</strong> para cada año en la oficina de Londres.`
+    },
+    {
+      t: 'Bloquear F4:F10 con contraseña 4567',
+      h: 'Hoja: Localidades',
+      d: `Todas las celdas están desbloqueadas. Bloquee <strong>únicamente F4:F10</strong>.
+          Los usuarios deben poder seleccionar y formatear celdas.
+          Proteja la hoja con contraseña <code>4567</code>.`
+    },
+    {
+      t: 'Formato condicional con iconos en Ventas Total',
+      h: 'Hoja: Ciberjuegos',
+      d: `En la columna <strong>Ventas Total</strong>, cree una regla de Conjunto de iconos:
+          <span class="ejemplo">
+            🔵 Círculo <strong>rosa</strong> → valor ≥ 7<br>
+            🟡 Círculo <strong>amarillo</strong> → valor &lt; 7 y ≥ 4<br>
+            ⚫ Círculo <strong>gris</strong> → valor &lt; 4
+          </span>`
+    },
+    {
+      t: 'Fórmula MATRIZALEAT para tarjetas de regalo',
+      h: 'Celda C4',
+      d: `En la celda <strong>C4</strong>, use la función <code>MATRIZALEAT</code> para asignar
+          aleatoriamente tarjetas de <strong>$100, $200 y $300</strong> a cada cliente.`
+    },
+    {
+      t: 'Campos Editorial, Género y Ventas USA',
+      h: 'Hoja: Pivote',
+      d: `Agregue a la tabla dinámica:
+          <span class="ejemplo">
+            📌 <strong>Filas:</strong> Editorial y Género<br>
+            📌 <strong>Valores:</strong> Suma de Ventas USA · Promedio de Ventas USA
+          </span>`
+    },
+    {
+      t: 'Segmentador de datos — Plataforma 3DS',
+      h: 'Tabla Dinámica',
+      d: `Use el <strong>Segmentador de datos</strong> para filtrar por el campo <strong>Plataforma</strong>,
+          mostrando únicamente los registros de <strong>3DS</strong>.
+          El tamaño y ubicación no son relevantes.`
+    }
+  ]
+};
+</script>
+
+<!--
+  mos-base.js debe cargarse DESPUÉS de CONFIG.
+  Lee CONFIG y arranca toda la lógica automáticamente.
+-->
+<script src="js/mos-base.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,782 @@
+/*
+ * ============================================================
+ *  mos.css — Estilos globales del Simulador MOS Excel
+ *  ¡Supérate! Soyapango
+ * ============================================================
+ *
+ *  Este archivo contiene TODOS los estilos compartidos entre
+ *  proyecto1.html, proyecto2.html, proyecto3.html y proyecto4.html.
+ *
+ *  ¿Cómo usar en un proyectoX.html?
+ *  Agrega en el <head>:
+ *    <link rel="stylesheet" href="css/mos.css">
+ *
+ *  ¿Cómo agregar un proyecto5 en el futuro?
+ *  No necesitas tocar este archivo. Solo crea proyecto5.html
+ *  con el mismo <link> apuntando a css/mos.css.
+ *
+ *  ¿Necesitas un estilo exclusivo para un proyecto?
+ *  Agrégalo con un <style> dentro del mismo proyectoX.html,
+ *  DESPUÉS del <link> a este archivo.
+ * ============================================================
+ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/* ── Reset & Box Model ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Variables de color y diseño ── */
+:root {
+  --azul:  #1a5fa8;
+  --azul2: #2478cc;
+  --verde: #5ab236;
+  --gris:  #f4f6f9;
+  --borde: #d0dce8;
+  --texto: #1c2b3a;
+  --muted: #6b7f93;
+  --warn:  #f59e0b;
+}
+
+/* ── Base ── */
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--gris);
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ════════════════════════════════════════
+   TOPBAR
+════════════════════════════════════════ */
+.topbar {
+  background: var(--azul);
+  height: 56px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 800;
+  color: white;
+  white-space: nowrap;
+}
+
+.logo span { color: #a8d8f0; }
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Pasos de proyecto (breadcrumb topbar) ── */
+.proj-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: rgba(255,255,255,0.5);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.step:hover:not(.step-current):not(.step-locked) {
+  color: rgba(255,255,255,0.85);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.step-current {
+  background: white;
+  border-color: white;
+  color: var(--azul);
+}
+
+.step-done {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: white;
+}
+
+.step-locked {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.step-sep {
+  color: rgba(255,255,255,0.3);
+  font-size: 12px;
+}
+
+/* ── Timer global ── */
+.timer {
+  font-size: 15px;
+  font-weight: 800;
+  color: white;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.timer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6fcf45;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+/* ════════════════════════════════════════
+   PILLS DE NAVEGACIÓN (barra de tareas)
+════════════════════════════════════════ */
+.task-nav {
+  background: var(--azul2);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex-shrink: 0;
+}
+
+.task-nav::-webkit-scrollbar { height: 3px; }
+.task-nav::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 99px;
+}
+
+.pill {
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.pill:hover                      { background: rgba(255,255,255,0.15); color: white; }
+.pill.active                     { background: white; border-color: white; color: var(--azul); }
+.pill.done                       { background: var(--verde); border-color: var(--verde); color: white; }
+
+/* ════════════════════════════════════════
+   MAIN GRID (layout de dos columnas)
+════════════════════════════════════════ */
+.main {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 96px); /* topbar (56px) + task-nav (40px) */
+}
+
+/* ── Panel izquierdo: instrucciones ── */
+.task-panel {
+  background: white;
+  border-right: 1px solid var(--borde);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;  /* el scroll queda solo en .instruccion-box */
+  height: 100%;
+}
+
+/* Solo el bloque de instrucción hace scroll interno */
+.instruccion-box {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  background: var(--gris);
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.task-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--azul);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.task-counter {
+  background: #e8f0fb;
+  color: var(--azul);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+
+/* ── Tarjeta de archivo ── */
+.archivo-card {
+  background: #f0f7ff;
+  border: 1.5px solid #c3daf7;
+  border-radius: 10px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.archivo-info  { display: flex; align-items: center; gap: 10px; }
+.archivo-icon  { font-size: 24px; }
+.archivo-nombre { font-weight: 800; font-size: 13px; color: var(--azul); }
+.archivo-sub   { font-size: 11px; color: var(--muted); margin-top: 1px; font-weight: 600; }
+
+.btn-abrir {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-abrir:hover { background: #4a9a2c; }
+
+/* ── Contenido de instrucción ── */
+.inst-paso {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.inst-texto {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--texto);
+}
+
+.inst-texto strong { color: var(--azul); font-weight: 800; }
+
+.inst-texto code {
+  font-family: 'Courier New', monospace;
+  font-size: 12.5px;
+  background: white;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #c0392b;
+  border: 1px solid #e0d0d0;
+}
+
+.inst-texto .ejemplo {
+  display: block;
+  margin-top: 10px;
+  background: white;
+  border-left: 3px solid var(--azul2);
+  padding: 8px 12px;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ── Checkbox "Marcar tarea como completada" ── */
+.check-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--gris);
+  border: 1.5px solid var(--borde);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all 0.15s;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.check-done:hover:not(.locked-ui)          { border-color: var(--verde); color: var(--verde); }
+.check-done.checked                        { background: #edfaed; border-color: #81c784; color: #2e7d32; }
+.check-done.locked-ui                      { cursor: default; opacity: 0.7; }
+
+.check-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 2px solid var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.check-done:hover:not(.locked-ui) .check-box { border-color: var(--verde); }
+.check-done.checked .check-box               { background: var(--verde); border-color: var(--verde); color: white; }
+
+/* ── Barra de acciones (botones de navegación) ── */
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════
+   BOTONES GLOBALES
+════════════════════════════════════════ */
+.btn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-primary { background: var(--azul);    color: white; }
+.btn-primary:hover { background: #154d8a; }
+
+/* Botón "Siguiente proyecto" (proyectos 1-3) */
+.btn-next    { background: var(--verde);   color: white; }
+.btn-next:hover    { background: #4a9a2c; }
+
+/* Botón "Finalizar examen" (solo proyecto4) */
+.btn-finish  { background: #e53e3e;        color: white; }
+.btn-finish:hover  { background: #c53030; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--borde);
+  color: var(--muted);
+}
+.btn-ghost:hover { border-color: var(--azul); color: var(--azul); }
+
+/* Botón "Confirmar envío" en pantalla de confirmación */
+.btn-confirm { background: var(--verde);   color: white; }
+.btn-confirm:hover { background: #4a9a2c; }
+
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+/* ════════════════════════════════════════
+   PANEL DERECHO (progreso + lista)
+════════════════════════════════════════ */
+.right-panel {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+}
+
+.sec-hdr {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+/* ── Tarjeta de progreso ── */
+.prog-card {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.prog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.prog-title { font-size: 13px; font-weight: 700; }
+.prog-pct   { font-size: 20px; font-weight: 800; color: var(--azul); }
+
+.prog-bar-wrap {
+  background: var(--borde);
+  border-radius: 99px;
+  height: 7px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.prog-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--azul2), var(--verde));
+  transition: width 0.5s ease;
+}
+
+.prog-stats { display: flex; gap: 14px; }
+.stat       { text-align: center; }
+.stat-num   { font-size: 24px; font-weight: 800; }
+.stat-lbl   { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+
+/* Colores de estado */
+.c-green { color: var(--verde); }
+.c-blue  { color: var(--azul);  }
+.c-warn  { color: var(--warn);  }
+
+/* ── Lista de tareas (panel derecho) ── */
+.task-list { display: flex; flex-direction: column; gap: 6px; }
+
+.t-item {
+  background: white;
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.t-item:hover    { border-color: var(--azul2); }
+.t-item.t-active { border-color: var(--azul); background: #f0f7ff; }
+.t-item.t-done   { border-color: #81c784; }
+
+.t-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.t-num.done   { background: var(--verde); border-color: var(--verde); color: white; }
+.t-num.active { border-color: var(--azul); color: var(--azul); }
+
+.t-info  { flex: 1; min-width: 0; }
+.t-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-sheet { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* ════════════════════════════════════════
+   OVERLAY SCREENS (confirm + review)
+   Presentes en todos los proyectos,
+   activas solo en proyecto4.html
+════════════════════════════════════════ */
+.overlay-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 20px;
+  gap: 20px;
+  background: var(--gris);
+  overflow-y: auto;
+  flex: 1;
+  animation: fadeUp 0.3s ease;
+}
+
+.overlay-screen.show { display: flex; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Pantalla de confirmación ── */
+.confirm-card {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 28px 32px;
+  max-width: 560px;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.confirm-icon  { font-size: 40px; text-align: center; }
+.confirm-title { font-size: 20px; font-weight: 800; color: var(--texto); text-align: center; }
+
+.confirm-msg {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.confirm-summary {
+  background: var(--gris);
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirm-summary-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+.confirm-proj-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.confirm-count { font-weight: 800; }
+.count-ok   { color: var(--verde); }
+.count-warn { color: var(--warn);  }
+.count-bad  { color: #e53e3e;      }
+
+.confirm-actions { display: flex; gap: 10px; justify-content: center; }
+
+/* ── Pantalla de revisión (vista del maestro) ── */
+.review-header { text-align: center; max-width: 560px; width: 100%; }
+
+.review-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff3cd;
+  border: 1.5px solid #f6d860;
+  color: #7d5a00;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.review-title { font-size: 22px; font-weight: 800; color: var(--azul); margin-bottom: 4px; }
+.review-sub   { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+.review-card {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 22px 24px;
+  max-width: 560px;
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-card-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.review-stat-row  { display: flex; justify-content: space-around; padding: 10px 0; }
+.review-stat      { text-align: center; }
+.review-stat-num  { font-size: 32px; font-weight: 800; }
+.review-stat-lbl  { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+
+.review-task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background: var(--gris);
+}
+
+.review-task-row.done-row   { background: #edfaed; border-color: #81c784; }
+.review-task-row.undone-row { background: #fff0f0; border-color: #ef9a9a; }
+
+.rt-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+  color: white;
+}
+
+.rt-num.done-n   { background: var(--verde); }
+.rt-num.undone-n { background: #e53e3e; }
+.rt-title        { flex: 1; font-size: 12px; font-weight: 600; }
+.rt-status       { font-size: 11px; font-weight: 800; }
+.rt-status.done-s   { color: var(--verde); }
+.rt-status.undone-s { color: #e53e3e; }
+
+.review-note {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  max-width: 560px;
+  text-align: center;
+  background: #fff3cd;
+  border: 1px solid #f6d860;
+  padding: 10px 16px;
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+/* ════════════════════════════════════════
+   RESUMEN GLOBAL (Vista del Maestro)
+   Un bloque por proyecto en confirmFinal()
+════════════════════════════════════════ */
+
+/* Contenedor de un proyecto en el resumen */
+.rv-proj-block {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 18px 20px;
+  max-width: 680px;
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Header del bloque: nombre + conteo */
+.rv-proj-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--borde);
+}
+
+.rv-proj-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--texto);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rv-proj-count {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--gris);
+  border: 1.5px solid var(--borde);
+}
+
+/* Las filas de tarea dentro del bloque */
+.rv-proj-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Mensaje cuando un proyecto no fue visitado */
+.rv-proj-empty {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  font-style: italic;
+  padding: 6px 4px;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 800px) {
+  .main { grid-template-columns: 1fr; }
+  .right-panel { display: none; }
+}

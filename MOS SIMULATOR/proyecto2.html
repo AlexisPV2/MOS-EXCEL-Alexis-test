@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Supérate! MOS — Proyecto 2: Reporte de Ventas</title>
+  <link rel="stylesheet" href="css/mos.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span class="logo">¡<span>Supérate!</span> MOS Excel</span>
+  <div class="topbar-right">
+    <div class="proj-steps">
+      <a href="proyecto1.html" class="step step-done">✓ P1</a>
+      <span class="step-sep">›</span>
+      <span class="step step-current">P2: Reporte de Ventas</span>
+      <span class="step-sep">›</span>
+      <span class="step step-locked">P3</span>
+      <span class="step-sep">›</span>
+      <span class="step step-locked">P4</span>
+    </div>
+    <div class="timer">
+      <div class="timer-dot" id="tdot"></div>
+      <span id="timerDisplay">00:00:00</span>
+    </div>
+  </div>
+</div>
+
+<div class="task-nav" id="taskNav"></div>
+
+<div class="main" id="mainContent">
+  <div class="task-panel">
+    <div class="task-header">
+      <span class="task-label">📋 Proyecto 2 — Reporte de Ventas</span>
+      <span class="task-counter" id="taskCounter">Tarea 1 de 12</span>
+    </div>
+    <div class="archivo-card">
+      <div class="archivo-info">
+        <div class="archivo-icon">📊</div>
+        <div>
+          <div class="archivo-nombre" id="archivoNombre">Reporte_de_Ventas.xlsx</div>
+          <div class="archivo-sub">Haz clic para abrir el archivo en Excel</div>
+        </div>
+      </div>
+      <button class="btn-abrir" onclick="abrirArchivo()">📂 Abrir archivo</button>
+    </div>
+    <div class="instruccion-box">
+      <div class="inst-paso">Tarea a realizar en Excel:</div>
+      <div class="inst-texto" id="taskDesc">Cargando...</div>
+    </div>
+    <div class="check-done" id="chkDone" onclick="toggleDone()">
+      <div class="check-box" id="chkBox"></div>
+      <span id="chkLabel">Marcar tarea como completada</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost"   id="btnPrev"     onclick="prevTask()">← Anterior</button>
+      <button class="btn btn-primary" id="btnNext"     onclick="nextTask()">Siguiente →</button>
+      <button class="btn btn-next"    id="btnNextProj" onclick="goNextProject()" style="display:none">
+        Siguiente proyecto ▶
+      </button>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div>
+      <div class="sec-hdr">Progreso — Proyecto 2</div>
+      <div class="prog-card">
+        <div class="prog-top">
+          <span class="prog-title">Tareas marcadas</span>
+          <span class="prog-pct" id="pct">0%</span>
+        </div>
+        <div class="prog-bar-wrap">
+          <div class="prog-bar-fill" id="pBar" style="width:0%"></div>
+        </div>
+        <div class="prog-stats">
+          <div class="stat"><div class="stat-num c-green" id="sDone">0</div><div class="stat-lbl">Hechas</div></div>
+          <div class="stat"><div class="stat-num c-blue"  id="sTotal">12</div><div class="stat-lbl">Total</div></div>
+          <div class="stat"><div class="stat-num c-warn"  id="sPend">12</div><div class="stat-lbl">Pendientes</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-hdr">Lista de tareas</div>
+      <div class="task-list" id="taskList"></div>
+    </div>
+    <div>
+      <button class="btn btn-ghost" style="width:100%" onclick="window.location.href='proyecto1.html'">
+        ◀ Volver a Proyecto 1
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA DE CONFIRMACIÓN (activa solo en proyecto4) -->
+<div class="overlay-screen" id="confirmScreen">
+  <div class="confirm-card">
+    <div class="confirm-icon">⚠️</div>
+    <div class="confirm-title">¿Seguro que deseas finalizar?</div>
+    <div class="confirm-msg">
+      No podrás modificar tus respuestas después de confirmar.<br>
+      Asegúrate de haber marcado todas las tareas completadas.
+    </div>
+    <div class="confirm-summary">
+      <div class="confirm-summary-title">Resumen de tareas marcadas</div>
+      <div class="confirm-proj-row">
+        <div>📁 Proyecto 2 — Reporte de Ventas</div>
+        <div class="confirm-count" id="confCount">0 / 12</div>
+      </div>
+    </div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost"   onclick="cancelConfirm()">✕ Cancelar</button>
+      <button class="btn btn-confirm" onclick="confirmFinal()">✔ Confirmar envío</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA DE REVISIÓN (Vista del Maestro, activa solo en proyecto4) -->
+<div class="overlay-screen" id="reviewScreen">
+  <div class="review-header">
+    <div class="review-badge">👨‍🏫 Vista del Maestro</div>
+    <div class="review-title">Revisión del examen</div>
+    <div class="review-sub" id="rvSub">Simulación finalizada.</div>
+  </div>
+  <div class="review-card">
+    <div class="review-card-title">📊 Proyecto 2 — Reporte de Ventas · Resumen</div>
+    <div class="review-stat-row">
+      <div class="review-stat"><div class="review-stat-num c-green" id="rvDone">0</div><div class="review-stat-lbl">Marcadas</div></div>
+      <div class="review-stat"><div class="review-stat-num c-warn"  id="rvPend">0</div><div class="review-stat-lbl">Sin marcar</div></div>
+      <div class="review-stat"><div class="review-stat-num c-blue"  id="rvTime">—</div><div class="review-stat-lbl">Tiempo total</div></div>
+    </div>
+    <div id="rvList" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
+  </div>
+  <div class="review-note">
+    ⚠️ Las marcas son <strong>declaradas por el alumno</strong>. El maestro debe abrir
+    <strong>Reporte_de_Ventas.xlsx</strong> en la carpeta del alumno para verificar el trabajo real en Excel.
+  </div>
+</div>
+
+<!-- ⚠️ CONFIG debe declararse ANTES de cargar mos-base.js -->
+<script>
+const CONFIG = {
+  key:      'proj2_done',
+  archivo:  'archivos/Reporte_de_Ventas.xlsx',
+  nombre:   'Proyecto 2 — Reporte de Ventas',
+  isLast:   false,
+  nextPage: 'proyecto3.html',
+  tareas: [
+    {
+      t: 'Histograma con desbordamiento >25000',
+      h: 'Hoja: Regiones',
+      d: `Cree un gráfico <strong>Histograma</strong> que muestre los valores de la columna <strong>Ventas</strong>.
+          No modifique los anchos de rango. Muestre desbordamiento para valores superiores a <strong>25,000</strong>.
+          Aplique formato de <strong>0 decimales</strong> al eje numérico. El tamaño y ubicación no son relevantes.`
+    },
+    {
+      t: 'Revisar fórmula piezas con fecha vencida (G3)',
+      h: 'Hoja: Bicicletas',
+      d: `En la celda <strong>G3</strong> revise la fórmula para mostrar la cantidad total de piezas con
+          fecha de vencimiento <strong>anterior a la fecha actual</strong>. No incluir la fecha actual.`
+    },
+    {
+      t: 'Gráfico combinado: columnas agrupadas + líneas',
+      h: 'Hoja: Zonas',
+      d: `Cree un gráfico combinado que muestre:
+          <span class="ejemplo">
+            📊 <strong>Columna agrupada:</strong> Unidades de producción por ubicación<br>
+            📈 <strong>Línea con marcadores:</strong> Máximo de unidades por ubicación
+          </span>
+          Muestre las ciudades de Ubicación como etiquetas del eje horizontal.
+          El tamaño y posición no son relevantes.`
+    },
+    {
+      t: 'Modificar formato condicional — 3 mayores notas',
+      h: 'Hoja: Resultados',
+      d: `En la columna <strong>Best Result</strong>, modifique la regla de formato condicional aplicada
+          a las <strong>3 mayores notas</strong>. Cambie el estilo de fuente a <strong>negrita</strong>
+          y color <strong>Verde énfasis 6, oscuro al 25%</strong>.
+          No cree nuevas reglas ni elimine las existentes.`
+    },
+    {
+      t: 'Fórmula Total Cobrado con Descuento SI (H3)',
+      h: 'Hoja: Tratamientos',
+      d: `En la celda <strong>H3</strong> escriba una fórmula que devuelva la cantidad de
+          <strong>Total Cobrado</strong> que están marcados como <strong>SI</strong> en la columna Descuento.`
+    },
+    {
+      t: 'Fórmula datos ordenados por Precio desc. (D5)',
+      h: 'Hoja: Exportación',
+      d: `En la celda <strong>D5</strong> escriba una fórmula que muestre los datos <strong>A5:B25</strong>
+          ordenados por <strong>Precio</strong> en <strong>orden descendente</strong>.`
+    },
+    {
+      t: 'Mostrar botones de campo en gráfico dinámico',
+      h: 'Hoja: Análisis',
+      d: `Configure el gráfico dinámico para mostrar los botones de:
+          <span class="ejemplo">
+            📌 Mostrar botones de campo de <strong>eje</strong><br>
+            📌 Botones de campo de <strong>valor</strong>
+          </span>`
+    },
+    {
+      t: 'Agrupar filas con valor A en columna Selección',
+      h: 'Hoja: Notas',
+      d: `Use una funcionalidad de Excel para <strong>agrupar</strong> todas las filas de la tabla
+          que tengan el valor <strong>A</strong> en la columna de selección.
+          No cree ningún otro grupo en la hoja.`
+    },
+    {
+      t: 'Formato condicional por fórmula — promedio >70',
+      h: 'Hoja: Notas 2',
+      d: `En la tabla <strong>Resultados</strong>, cree una regla de formato condicional usando una
+          <strong>fórmula</strong> para formatear la columna Nombre con color de texto
+          <strong>Rojo (estándar)</strong> si el promedio de los cuatro exámenes es <strong>mayor a 70</strong>.`
+    },
+    {
+      t: 'Macro: PrintTitleRows filas 1:3 sin cuadrícula',
+      h: 'Hoja: Result',
+      d: `Actualice las propiedades <code>PrintTitleRows</code> y <code>PrintGridlines</code> para que
+          la macro imprima automáticamente las <strong>filas 1:3</strong> como filas de título
+          <strong>sin imprimir la cuadrícula</strong>.
+          <span class="ejemplo">💡 Las macros están deshabilitadas, pero puede usar el editor de <strong>Visual Basic</strong>.</span>`
+    },
+    {
+      t: 'Desagrupar datos de la tabla',
+      h: 'Hoja: Desagrupar',
+      d: `Utilice una función de Excel para <strong>desagrupar</strong> los datos de la tabla.`
+    },
+    {
+      t: 'Formato condicional — Marca roja en Costo Unitario',
+      h: 'Columna: Costo Unitario',
+      d: `En la columna <strong>Costo Unitario</strong>, cree una regla de formato condicional que muestre
+          una <strong>marca roja</strong> cuando haya valores.
+          No debe mostrarse ningún icono cuando la celda esté vacía.`
+    }
+  ]
+};
+</script>
+<script src="js/mos-base.js"></script>
+
+</body>
+</html>
